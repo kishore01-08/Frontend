@@ -1,5 +1,5 @@
 // ✅ Backend base URL
-const BASE_URL = "https://backend-3tyy.onrender.com";
+const BASE_URL = "https://backend-3tyy.onrender.com/api";
 
 /* ======================================================
    PAGE DETECTION (runs specific logic per page)
