@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProjectPath Basic</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <h1>Project Path</h1>
+  </header>
+
+  <!-- Existing Static Courses -->
+  <div class="options" id="course-list">
+    <div class="card">
+      <h3>Web Development</h3>
+      <p>Build websites and web apps using HTML, CSS, JavaScript, and frameworks like React.</p>
+      <button onclick="openList('Web Development')">View Projects</button>
+    </div>
+
+    <div class="card">
+      <h3>Python</h3>
+      <p>Explore Python-based projects including automation, data analysis, and AI tools.</p>
+      <button onclick="openList('Python')">View Projects</button>
+    </div>
+
+    <div class="card">
+      <h3>Artificial Intelligence</h3>
+      <p>Dive into projects that involve machine learning, deep learning, and neural networks.</p>
+      <button onclick="openList('Artificial Intelligence')">View Projects</button>
+    </div>
+
+    <div class="card">
+      <h3>Cybersecurity</h3>
+      <p>Learn to build tools that secure systems, detect threats, and manage digital protection.</p>
+      <button onclick="openList('Cybersecurity')">View Projects</button>
+    </div>
+    <div class="card">
+      <h3>SQL</h3>
+      <p>Master the language of data to structure information, uncover patterns, and drive smarter decisions.</p>
+      <button onclick="openList('SQL')">View Projects</button>
+    </div><div class="card">
+      <h3>Cloud Computing</h3>
+      <p>Power innovation by hosting, scaling, and securing applications across dynamic cloud environments.</p>
+      <button onclick="openList('Cloud Computing')">View Projects</button>
+    </div>
+  </div>
+  <!-- Chatbot Icon -->
+  <div class="chatbot-icon" id="chat-icon" onclick="toggleChat()">
+    💬
+  </div>
+
+  <!-- Chatbot Box -->
+  <div class="chatbot-box" id="chat-box">
+    <div class="chat-header">
+      <h4>ProjectPath Assistant</h4>
+      <button onclick="toggleChat()">×</button>
+    </div>
+    <div class="chat-content">
+      <p><strong>Assistant:</strong> Hi! 👋 How can I help you explore your course projects today?</p>
+    </div>
+    <div class="chat-input">
+      <input type="text" placeholder="Type your message..." id="chat-input-field" />
+      <button id="chat-send-btn">Send</button>
+    </div>
+  </div>
+
+  <!-- External JS -->
+  <script src="script.js"></script>
+</body>
+</html>

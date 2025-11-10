@@ -1,0 +1,392 @@
+ *{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: white;
+  color: #5297dc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding-top: 100px;
+}
+
+header {
+  position: absolute; /* stays at top-left even when scrolling */
+  top: 20px;
+  left: 10px;
+  text-align: left;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: 0.3s;
+  text-align: left;
+}
+
+header h1 {
+  font-weight: 750;              /* Bold text */
+  background-color: #ffffff; 
+  text-align: left;    /* White background */
+  color: #333333;
+  text-align: left;                /* Dark text color */
+  padding: 15px 25px;            /* Inner spacing */
+  border-radius: 12px;           /* Curved corners */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.30); /* Subtle shadow */
+  display: inline-block;         /* Wrap content width */
+  border-left: 6px solid #0078ff; /* Accent line on left */
+  transition: all 0.3s ease;
+}
+header h2 {
+  font-weight: 750;              /* Bold text */
+  background-color: #ffffff; 
+  text-align: left;    /* White background */
+  color: #333333;
+  text-align: left;                /* Dark text color */
+  padding: 15px 25px;            /* Inner spacing */
+  border-radius: 12px;           /* Curved corners */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.30); /* Subtle shadow */
+  display: inline-block;         /* Wrap content width */
+  border-left: 6px solid #0078ff; /* Accent line on left */
+  transition: all 0.3s ease;
+  margin-top: 30px;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  padding: 10px;
+  margin-top: 70px;
+}
+
+.content h2 {
+  font-size: 1.0em;          /* Bold text */
+  background-color: #ffffff; 
+  font-weight: 120;
+  text-align: left;    /* White background */
+  color: black;
+  font-style: italic;
+  text-align: left;                /* Dark text color */
+  padding: 15px 25px;            /* Inner spacing */
+  border-radius: 12px;           /* Curved corners */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.30); /* Subtle shadow */
+  display: inline-block;         /* Wrap content width */
+  margin-bottom: 20px;           /* Space below the box */
+}
+
+.content p {
+  color: #555;
+  margin-bottom: 40px;
+  font-size: 1.2em;
+}
+
+.options {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  width: 300px;
+  padding: 25px;
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  color: #2b2d42;
+}
+
+.card p {
+  color: #555;
+  font-size: 0.95em;
+  margin-bottom: 15px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  color: #fff;
+  background-color: #2b2d42;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 0.9em;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background-color: #ef233c;
+}
+/* Chat Icon */
+.chatbot-icon {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #2b2d42;
+  color: white;
+  font-size: 1.8em;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.chatbot-icon:hover {
+  background-color: #ef233c;
+  transform: scale(1.1);
+}
+
+/* Chat Box */
+.chatbot-box {
+  position: fixed;
+  bottom: 90px;
+  right: 25px;
+  width: 320px;
+  height: 400px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+/* Chat Header */
+.chat-header {
+  background-color: #2b2d42;
+  color: white;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-header h4 {
+  margin: 0;
+  font-size: 1em;
+}
+
+.chat-header button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2em;
+  cursor: pointer;
+}
+
+/* Chat Content */
+.chat-content {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 0.9em;
+  color: #333;
+}
+
+/* Chat Input */
+.chat-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  outline: none;
+}
+
+.chat-input button {
+  background-color: #2b2d42;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.chat-input button:hover {
+  background-color: #ef233c;
+}
+.card button {
+  background-color: #2b2d42;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.card button:hover {
+  background-color: #e78b96;
+}
+
+/* Login & Register Pages */
+.auth-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f5f6fa;
+}
+
+.auth-container {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 350px;
+  text-align: center;
+}
+
+.auth-container h2 {
+  margin-bottom: 20px;
+  color: #2b2d42;
+}
+
+.auth-container input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.auth-container button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background-color: #2b2d42;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-container button:hover {
+  background-color: #ef233c;
+}
+
+.auth-container p {
+  font-size: 0.9em;
+  margin-top: 15px;
+}
+/* 🌟 Course Title Box Styling */
+#course-title {
+  font-weight: 700;              /* Bold text */
+  background-color: #ffffff;     /* White background */
+  color: #333333;                /* Dark text color */
+  padding: 15px 25px;            /* Inner spacing */
+  border-radius: 12px;           /* Curved corners */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Subtle shadow */
+  display: inline-block;         /* Wrap content width */
+  margin-bottom: 20px;           /* Space below the box */
+  border-left: 6px solid #0078ff; /* Accent line on left */
+  transition: all 0.3s ease;     /* Smooth hover animation */
+}
+
+/* Add a nice hover effect */
+#course-title:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+#course-desc{
+  color: black;
+  color: #555;
+  margin-bottom: 40px;
+  font-size: 1.2em;
+}
+#pp{
+  font-weight: 700;              /* Bold text */
+  background-color: #ffffff;     /* White background */
+  color: #333333;                /* Dark text color */
+  padding: 15px 25px;            /* Inner spacing */
+  border-radius: 12px;           /* Curved corners */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Subtle shadow */
+  display: inline-block;         /* Wrap content width */
+  margin-bottom: 20px;           /* Space below the box */
+  border-left: 6px solid #0078ff; /* Accent line on left */
+  transition: all 0.3s ease;
+}
+#pp:hover{
+  transform: scale(1.02);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+/* Layout for Project Cards */
+#project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px; /* space between project boxes */
+  margin-top: 25px;
+}
+
+/* Each Project Box */
+.project-card {
+  background-color: #ffffff;
+  border-radius: 15px;      /* rounded edges */
+  padding: 25px;            /* inner space */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-left: 6px solid #0078ff; /* accent line */
+  transition: all 0.25s ease-in-out;
+}
+
+/* Hover effect */
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* Text inside project boxes */
+.project-desc {
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.7;
+  white-space: normal;
+}
+
+/* Bold sections (titles, labels) */
+.project-desc strong {
+  display: block;     /* starts each label on a new line */
+  margin-top: 10px;   /* space between sections */
+  color: #1e3a8a;
+  font-weight: 700;
+}
+
+/* Optional subtle animation */
+.project-card {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProjectPath Basic</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+  <header>
+    <h1>Project Path</h1>
+  </header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project List | ProjectPath</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Project Path</h1>
+  </header>
+
+  <!-- Main Content -->
+  <main id="content" style="margin-top: 12px; padding: 20px;">
+    <h2 id="course-title"></h2>
+    <p id="course-desc"></p>
+    <h3 id="pp">Project Ideas:</h3>
+
+    <!-- Changed from <ul> to <div> -->
+    <div id="project-list"></div>
+  </main>
+
+  <!-- Chatbot Icon -->
+  <div class="chatbot-icon" id="chat-icon" onclick="toggleChat()">
+    💬
+  </div>
+
+  <!-- Chatbot Box -->
+  <div class="chatbot-box" id="chat-box">
+    <div class="chat-header">
+      <h4>ProjectPath Assistant</h4>
+      <button onclick="toggleChat()">×</button>
+    </div>
+    <div class="chat-content">
+      <p><strong>Assistant:</strong> Hi! 👋 How can I help you explore your course projects today?</p>
+    </div>
+    <div class="chat-input">
+      <input type="text" placeholder="Type your message..." />
+      <button>Send</button>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
